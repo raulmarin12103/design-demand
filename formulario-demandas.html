@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solicitud de Demandas de Diseño</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 600px;
+            width: 100%;
+            padding: 40px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #333;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .required {
+            color: #e74c3c;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="date"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="date"]:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+        }
+
+        input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 10px;
+            cursor: pointer;
+        }
+
+        .checkbox-item label {
+            margin-bottom: 0;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+        }
+
+        button {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-reset {
+            background: #ecf0f1;
+            color: #333;
+        }
+
+        .btn-reset:hover {
+            background: #d5dbdb;
+        }
+
+        .message {
+            display: none;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .message.success {
+            display: none;
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .message.error {
+            display: none;
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .spinner {
+            display: none;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+            margin-right: 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        .help-text {
+            font-size: 12px;
+            color: #999;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📋 Solicitud de Demandas de Diseño</h1>
+            <p>Completa el formulario para solicitar una pieza gráfica</p>
+        </div>
+
+        <div id="mensaje" class="message"></div>
+
+        <form id="formularioDemandas">
+            <!-- Tipo de Demanda -->
+            <div class="form-group">
+                <label for="tipo">Tipo de Demanda <span class="required">*</span></label>
+                <select id="tipo" name="tipo" required>
+                    <option value="">-- Selecciona una opción --</option>
+                    <option value="linkedin_carousel">LinkedIn Carrusel/Banner</option>
+                    <option value="linkedin_post">LinkedIn Post Individual</option>
+                    <option value="ppt_design">PPT / Presentación</option>
+                    <option value="web">Web Post</option>
+                    <option value="email_banner">Email Banner</option>
+                    <option value="otro">Otro</option>
+                </select>
+            </div>
+
+            <!-- Cliente/Proyecto -->
+            <div class="form-group">
+                <label for="cliente">Cliente o Proyecto <span class="required">*</span></label>
+                <input type="text" id="cliente" name="cliente" placeholder="Ej: Proyecto X, Cliente ABC" required>
+            </div>
+
+            <!-- Descripción -->
+            <div class="form-group">
+                <label for="descripcion">Descripción de la Demanda <span class="required">*</span></label>
+                <textarea id="descripcion" name="descripcion" placeholder="Describe qué necesitas en detalle. Incluye los objetivos, público objetivo, mensajes clave..." required></textarea>
+                <div class="help-text">Sé lo más específico posible para facilitar el trabajo</div>
+            </div>
+
+            <!-- Email del Solicitante -->
+            <div class="form-group">
+                <label for="email">Tu Email <span class="required">*</span></label>
+                <input type="email" id="email" name="email" placeholder="tu.email@empresa.com" required>
+            </div>
+
+            <!-- Deadline -->
+            <div class="form-group">
+                <label for="deadline">Deadline <span class="required">*</span></label>
+                <input type="date" id="deadline" name="deadline" required>
+            </div>
+
+            <!-- Prioridad -->
+            <div class="form-group">
+                <label>Prioridad <span class="required">*</span></label>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="radio" id="prioridad_normal" name="prioridad" value="normal" checked>
+                        <label for="prioridad_normal">Normal</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="radio" id="prioridad_alta" name="prioridad" value="alta">
+                        <label for="prioridad_alta">Alta</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Referencias -->
+            <div class="form-group">
+                <label for="referencias">Referencias o Links (opcional)</label>
+                <textarea id="referencias" name="referencias" placeholder="Links a documentos, imágenes, referencias de diseño, brand guidelines..."></textarea>
+                <div class="help-text">Puedes compartir links de Google Drive, inspiración visual, etc.</div>
+            </div>
+
+            <!-- Botones -->
+            <div class="button-group">
+                <button type="submit" class="btn-submit" id="btnSubmit">
+                    <span class="spinner" id="spinner"></span>
+                    Enviar Demanda
+                </button>
+                <button type="reset" class="btn-reset">Limpiar</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // REEMPLAZA ESTA URL CON LA DE TU WEBHOOK
+        const WEBHOOK_URL = "https://n8n.tudominio.com/webhook/abc123def456";
+
+        const formulario = document.getElementById('formularioDemandas');
+        const mensaje = document.getElementById('mensaje');
+        const spinner = document.getElementById('spinner');
+        const btnSubmit = document.getElementById('btnSubmit');
+
+        formulario.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            // Preparar datos del formulario
+            const datosFormulario = {
+                tipo_demanda: document.getElementById('tipo').value,
+                cliente: document.getElementById('cliente').value,
+                descripcion: document.getElementById('descripcion').value,
+                email_solicitante: document.getElementById('email').value,
+                deadline: document.getElementById('deadline').value,
+                prioridad: document.querySelector('input[name="prioridad"]:checked').value,
+                referencias: document.getElementById('referencias').value,
+                fecha_solicitud: new Date().toISOString(),
+                timestamp: new Date().getTime()
+            };
+
+            // Mostrar spinner
+            spinner.style.display = 'inline-block';
+            btnSubmit.disabled = true;
+            mensaje.style.display = 'none';
+
+            try {
+                // Enviar datos al webhook
+                const respuesta = await fetch(WEBHOOK_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(datosFormulario)
+                });
+
+                spinner.style.display = 'none';
+
+                if (respuesta.ok) {
+                    // Éxito
+                    mensaje.className = 'message success';
+                    mensaje.textContent = '✅ ¡Demanda enviada correctamente! El equipo de diseño la procesará pronto.';
+                    mensaje.style.display = 'block';
+                    
+                    // Limpiar formulario
+                    formulario.reset();
+                    
+                    // Desaparecer mensaje después de 5 segundos
+                    setTimeout(() => {
+                        mensaje.style.display = 'none';
+                    }, 5000);
+                } else {
+                    throw new Error('Error en la respuesta del servidor');
+                }
+
+            } catch (error) {
+                spinner.style.display = 'none';
+                mensaje.className = 'message error';
+                mensaje.textContent = '❌ Error al enviar la demanda. Por favor, intenta de nuevo.';
+                mensaje.style.display = 'block';
+                console.error('Error:', error);
+            } finally {
+                btnSubmit.disabled = false;
+            }
+        });
+
+        // Validar que el deadline no sea en el pasado
+        document.getElementById('deadline').addEventListener('change', function() {
+            const fechaSeleccionada = new Date(this.value);
+            const hoy = new Date();
+            hoy.setHours(0, 0, 0, 0);
+            
+            if (fechaSeleccionada < hoy) {
+                alert('El deadline no puede ser en el pasado');
+                this.value = '';
+            }
+        });
+    </script>
+</body>
+</html>
